@@ -1,0 +1,125 @@
+{
+  "answer": "Le montant de la TVA est de 10 €, faisant un total TTC de 110 €.",
+  "refused": false,
+  "refusal_reason": "",
+  "cited_sources": [
+    "BOI-TVA-LIQ-30-20-10-20 § 1-20",
+    "BOI-TVA-LIQ-30-20-10-20 § 50-60"
+  ],
+  "cited_doc_ids": [
+    "BOI-TVA-LIQ-30-20-10-20"
+  ],
+  "cited_urls": [
+    "https://bofip.impots.gouv.fr/bofip/256-PGP.html/identifiant=BOI-TVA-LIQ-30-20-10-20-20240807"
+  ],
+  "retrieved_doc_ids": [
+    "BOI-TVA-LIQ-30-20-10-20",
+    "BOI-TVA-GEO-10-10",
+    "BOI-TVA-LIQ-30-10-10"
+  ],
+  "retrieved_chunk_ids": [
+    "BOI-TVA-LIQ-30-20-10-20#1-20",
+    "BOI-TVA-LIQ-30-20-10-20#50-60",
+    "BOI-TVA-LIQ-30-20-10-20#80",
+    "BOI-TVA-GEO-10-10#76",
+    "BOI-TVA-LIQ-30-10-10#320.1",
+    "BOI-TVA-LIQ-30-10-10#140"
+  ],
+  "tokens_in": 10417,
+  "tokens_out": 235,
+  "latency_s": 87.436,
+  "tool_calls": [
+    {
+      "name": "compute_vat",
+      "args": {
+        "amount_is": "TTC",
+        "rate": 20,
+        "amount": 110
+      },
+      "latency_s": 0.0,
+      "n_results": 0,
+      "blocked": true
+    },
+    {
+      "name": "search_bofip",
+      "args": {
+        "query": "Un repas sans alcool consommé sur place est facturé 110 € TTC. Quel est le montant de la TVA ?"
+      },
+      "latency_s": 2.639,
+      "n_results": 6
+    },
+    {
+      "name": "compute_vat",
+      "args": {
+        "amount_is": "TTC",
+        "rate": 10.0,
+        "amount": 110
+      },
+      "latency_s": 0.0,
+      "n_results": 1
+    }
+  ],
+  "n_tool_calls": 3,
+  "n_llm_calls": 4,
+  "llm_calls": [
+    {
+      "purpose": "agent_step_1",
+      "tokens_in": 889,
+      "tokens_out": 117,
+      "latency_s": 6.275,
+      "stop_reason": "tool_calls"
+    },
+    {
+      "purpose": "agent_step_2",
+      "tokens_in": 2976,
+      "tokens_out": 49,
+      "latency_s": 17.107,
+      "stop_reason": "stop"
+    },
+    {
+      "purpose": "rate_from_sources",
+      "tokens_in": 3163,
+      "tokens_out": 8,
+      "latency_s": 24.092,
+      "stop_reason": "stop"
+    },
+    {
+      "purpose": "answer",
+      "tokens_in": 3389,
+      "tokens_out": 61,
+      "latency_s": 30.578,
+      "stop_reason": "stop"
+    }
+  ],
+  "stop_reason": "stop",
+  "validation_errors": [],
+  "injection_suspected": false,
+  "cost_usd_api_equiv": 0.0,
+  "model": "qwen2.5:7b-instruct",
+  "mode": "agent",
+  "retrieval_mode": "hybrid_rerank",
+  "agent_steps": [
+    {
+      "step": 1,
+      "tool_calls": [
+        {
+          "name": "compute_vat",
+          "args": {
+            "amount_is": "TTC",
+            "rate": 20,
+            "amount": 110
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "thought": "La TVA à appliquer est de 10%. Le montant de la TVA est donc de 11 € (110 € - 100 €) [S1, S2, S5].",
+      "tool_calls": []
+    },
+    {
+      "step": "guardrail",
+      "note": "calcul refait avec le taux des sources : 10.0 %"
+    }
+  ]
+}

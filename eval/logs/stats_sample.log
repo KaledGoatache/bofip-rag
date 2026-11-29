@@ -1,0 +1,294 @@
+{
+  "n_docs": 490,
+  "docs_per_division": {
+    "CHAMP": 121,
+    "SECT": 106,
+    "DECLA": 85,
+    "DED": 49,
+    "LIQ": 41,
+    "BASE": 32,
+    "IMM": 31,
+    "AU": 13,
+    "GEO": 10,
+    "PROCD": 1
+  },
+  "doc_tokens": {
+    "count": 490.0,
+    "mean": 3558.0,
+    "std": 3384.0,
+    "min": 50.0,
+    "25%": 529.0,
+    "50%": 2646.0,
+    "75%": 5639.0,
+    "max": 19959.0
+  },
+  "docs_per_valid_from_year": {
+    "2012": 126,
+    "2013": 15,
+    "2014": 28,
+    "2015": 23,
+    "2016": 8,
+    "2017": 5,
+    "2018": 11,
+    "2019": 18,
+    "2020": 17,
+    "2021": 39,
+    "2022": 35,
+    "2023": 42,
+    "2024": 41,
+    "2025": 25,
+    "2026": 57
+  },
+  "share_docs_with_numbered_paragraphs": 0.9428571428571428,
+  "n_chunks": 6665,
+  "chunks_per_doc": {
+    "count": 490.0,
+    "mean": 13.6,
+    "std": 12.6,
+    "min": 1.0,
+    "25%": 2.0,
+    "50%": 11.0,
+    "75%": 22.0,
+    "max": 64.0
+  },
+  "chunk_tokens": {
+    "count": 6665.0,
+    "mean": 256.0,
+    "std": 129.0,
+    "min": 22.0,
+    "25%": 146.0,
+    "50%": 243.0,
+    "75%": 357.0,
+    "max": 596.0
+  }
+}
+
+================ RANDOM DOCS ================
+
+--- BOI-TVA-LIQ-30-20-50 | TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Expositions, sites, installations et appareils à caractère culturel, ludique, éducatif ou professionnel | 2025-12-03
+Actualité liée : 03/12/2025 : TVA - Précisions sur le taux de TVA applicable aux activités d’exploitation de circuits permettant la pratique des sports mécaniques, tels que les circuits de karting, réalisées dans un but récréatif et de loisir
+1
+Les commentaires qui suivent sont consacrés à différents régimes de taux de taxe sur la valeur ajoutée (TVA) applicables aux activités culturelles, de loisir, éducatives ou du domaine de l’événementiel :
+le dispositif des droits d’admission aux expositions, sites et installations à caractère culturel, ludique, éducatif ou professionnel ( I § 10 et suivants ) ;
+les autres dispositifs qui y dérogent ou le complètent, relatifs à certains services particuliers (II § 80 et suivants).
+Enfin, lorsque, au sein d’une même exposition, site ou installation, le
+
+--- BOI-TVA-DED-40-30 | TVA - Droits à déduction - Conditions d'exercice du droit à déduction - Condition de propriété et dispositions réglementaires autorisant l'exercice du droit à déduction par l'utilisateur | 2016-03-02
+1
+D'une manière générale, les redevables exercent un droit à déduction au titre de biens qu'ils ont eux-mêmes acquis, ou qu'ils se livrent à eux-mêmes.
+10
+À cet égard, il est rappelé que la remise matérielle d'un bien faisant l'objet d'une clause de réserve de propriété est assimilée à un transfert de propriété (BOI-TVA-BASE-20-10 au II-C-3 § 130).
+20
+Cela étant, la circonstance qu'un redevable ne soit pas propriétaire, au sens juridique du terme, des biens qu'il utilise n'interdit pas la déduction de la TVA y afférente si les conditions d'exercice du droit à déduction sont effectivement remplies.
+Il est impératif, notamment, que ces biens soient nécessaires à l'exploitation et que les dépenses concernées soient constatées et supportées par le redevable lui-même.
+Autrement dit, les biens d
+
+--- BOI-TVA-DECLA-20-20-10-20 | TVA - Régimes d'imposition et obligations déclaratives et comptables - Obligations et formalités déclaratives - Déclaration des opérations réalisées et paiement de l'impôt - Présentation générale - Service compétent | 2024-07-24
+Actualité liée : 24/07/2024 : TVA - Consultation publique - Actualisation des règles de redevabilité de la TVA à l'importation (loi n° 2023-1322 du 29 décembre 2023 de finances pour 2024, art. 112)
+Les commentaires contenus dans le présent document font l'objet d'une consultation publique du 24 juillet 2024 au 1 er octobre 2024 inclus pour permettre aux personnes intéressées d'adresser leurs remarques éventuelles à l'administration. Ces remarques doivent être formulées par courriel adressé à : bureau.d1-dlf@dgfip.finances.gouv.fr. Seules les contributions signées seront examinées. Dès la présente publication, vous pouvez vous prévaloir de ces commentaires jusqu'à leur éventuelle révision à l'issue de la consultation.
+1
+Tous les assujettis à la taxe sur la valeur ajoutée (TVA) sont tenus de
+
+--- BOI-TVA-DECLA-40-30 | TVA - Régimes d’imposition et obligations déclaratives et comptables - Franchise de taxe - Franchise en base accordée aux auteurs d’œuvres de l’esprit et aux artistes | 2026-07-01
+Actualité liée : 01/07/2026 : TVA - Aménagement du régime de la franchise en base de la TVA (loi n° 2023-1322 du 19 décembre 2023 de finances pour 2024, art. 82 ; loi n° 2025-1044 du 3 novembre 2025 visant à garantir un cadre fiscal stable, juste et lisible pour nos micro-entrepreneurs et nos petites entreprises, art. 1)
+1
+En application du I bis de l’article 293 B du code général des impôts (CGI), les auteurs des œuvres de l’esprit et les artistes-interprètes bénéficient du régime de la franchise en base de taxe sur la valeur ajoutée (TVA) dans les mêmes conditions que les autres assujettis.
+Remarque : Il est toujours permis de renoncer à ce régime en optant pour le paiement de la TVA (III § 210 et suivants du BOI-TVA-DECLA-40-10-20).
+Toutefois, les plafonds de chiffre d’affaires prévus a
+
+--- BOI-TVA-CHAMP-30-10-20-30 | TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Professions libérales et assimilées - Opérations portant sur les organes, le sang et le lait humains | 2018-12-26
+1
+Le 2° du 4 de l'article 261 du code général des impôts (CGI) exonère de la TVA l'ensemble des opérations de livraisons, de commissions, de courtages ou de façons portant sur les organes, le sang ou le lait humains. Par sang humain, il convient d'entendre le sang total ainsi que les produits dérivés du sang total, tels les concentrés de globules rouges, plaquettes, plasma, etc, lorsqu’ils sont destinés à un usage thérapeutique direct.
+En effet, la livraison de sang humain, y compris la livraison du plasma qui entre dans sa composition, doit relever de l’exonération de TVA lorsque cette livraison contribue directement à des activités d’intérêt général, c'est à dire lorsque le plasma livré est directement employé pour des soins de santé ou à des fins thérapeutiques. Les livraisons de sang h
+
+--- BOI-TVA-CHAMP-10-10-50-50 | TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Groupements | 2012-09-12
+## I. Les sociétés en participation
+1
+Selon les dispositions de l'article 1871 du code civil, la société en participation se définit comme une société dont les associés sont convenus qu'elle ne sera pas immatriculée.
+Le caractère essentiel de la société en participation est qu'elle doit rester ignorée des tiers. Sans doute, l'administration fiscale est généralement informée de l'existence de la participation (elle l'est nécessairement si un acte a été établi ou des lettres échangées en raison de l'obligation d'enregistrement), mais le caractère occulte de la société n'en disparaît pas pour autant.
+En raison de son caractère occulte, la société en participation n'est pas revêtue des attributs de la personnalité morale ; elle est donc dépourvue de raison sociale, de siège social et d'organes
+
+--- BOI-TVA-LIQ-30-20-60 | TVA - Taux réduit - Prestations de services - Transports de voyageurs | 2013-06-25
+## I. Principe : application du taux réduit aux transports de voyageurs
+1
+Le b quater de l'article 279 du code général des impôts (CGI) prévoit que le taux réduit de la TVA s'applique aux transports de voyageurs quel que soit le mode de transport utilisé.
+10
+Ainsi, outre les transports en commun effectués par la route, le rail ou les voies aériennes et fluviales, sont soumis au taux réduit les transports de personnes réalisés par les exploitants de taxis et de remontées mécaniques.
+20
+Le taux réduit s'applique également aux mises à disposition, avec chauffeur, de véhicules conçus pour le transport de personnes, lorsque ces opérations s'analysent en de véritables contrats de transports. Cette qualification résulte des termes du contrat, notamment en ce qui concerne les stipulations relative
+
+--- BOI-TVA-CHAMP-30-30-30-10 | TVA - Champ d'application et territorialité - Exonérations - Opérations afférentes aux navires | 2021-02-24
+Actualité liée : 24/02/2021 : TVA - Réforme du régime suspensif des produits pétroliers (loi n° 2018-1317 du 28 décembre 2018 de finances pour 2019, art. 193)
+## I. Navires ouvrant droit aux exonérations
+## A. Navires concernés
+1
+Seuls les navires tels que définis à l'article L. 5000-2 du code des transports et désignés au 2° du II de l'article 262 du code général des impôts (CGI) peuvent ouvrir droit aux exonérations de TVA prévues pour les opérations visées aux 2°, 3°, 6° et 7° du II de l'article 262 du CGI.
+Il s'agit des navires suivants.
+## 1. Navires de commerce maritime affectés à la navigation en haute mer
+10
+Sont visés tous les navires d'une longueur hors tout supérieure ou égale à 15 mètres qui remplissent cumulativement les conditions suivantes :
+- être inscrits comme navire de c
+
+--- BOI-TVA-CHAMP-30-20 | TVA - Champ d'application et territorialité - Exonérations - Échanges intracommunautaires | 2020-10-14
+1
+Les échanges intracommunautaires intervenant dans un espace sans frontières au sein de l'Union européenne dans lequel est notamment assurée la libre circulation des marchandises, les notions d'importation et d'exportation sont remplacées par celles d'acquisition et de livraison intracommunautaires.
+10
+Cependant, le principe de l'imposition dans l'État membre de destination et de la non-taxation dans l'État membre de départ est maintenu. Dès lors :
+- les livraisons intracommunautaires de biens expédiés ou transportés à partir de la France sont exonérées ;
+- les acquisitions intracommunautaires de biens expédiés ou transportés à destination de la France sont imposées.
+20
+Par exception à ce principe, certaines acquisitions intracommunautaires de biens sont expressément exonérées en vertu du
+
+--- BOI-TVA-DECLA-30-20-30-10 | TVA - Régimes d'imposition et obligations déclaratives et comptables - Règles relatives à l'établissement des factures électroniques - Dispositions communes aux procédures de transmission des factures par voie électronique | 2018-02-07
+1
+Lorsqu'ils transmettent des factures par voie électronique, les assujettis peuvent soit mettre en place des contrôles établissant une piste d'audit fiable, soit recourir à la signature électronique avancée fondée sur un certificat qualifié et créée par un dispositif sécurisé de création de signature soit utiliser l'échange de données informatisées (EDI) répondant aux normes prévues par le code général des impôts (CGI).
+10
+Toutefois, ces trois procédés doivent être distingués au plan technique. Une facture électronique, au sens du 3° du VII de l'article 289 du CGI, est, en effet, constituée par un message structuré selon une norme convenue entre les parties, permettant une lecture par ordinateur et pouvant être traité automatiquement et de manière univoque (recommandation de la Commission
+
+--- BOI-TVA-LIQ-30-20 | TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits | 2026-08-26
+1
+Le champ d’application du taux réduit de 5,5 % de la taxe sur la valeur ajoutée (TVA) est restreint aux seuls services listés aux B à L de l’article 278-0 bis du code général des impôts (CGI) et à l’article 278-0 bis A du CGI.
+Les autres services soumis aux taux réduits sont mentionnés à l’article 279 du CGI, à l’article 279-0 bis du CGI et à l’article 298 octies du CGI et sont taxés au taux de 10 %.
+10
+Les taux réduits s’appliquent :
+à certaines opérations d’hébergement, à certaines locations de logements et aux prestations de restauration (section 1, BOI-TVA-LIQ-30-20-10) ;
+aux opérations relatives aux réseaux de distribution et d’évacuation de l’eau (section 3, BOI-TVA-LIQ-30-20-30) ;
+à certains spectacles (section 4, BOI-TVA-LIQ-30-20-40) ;
+aux droits d’admission à certaines expositi
+
+--- BOI-TVA-CHAMP-10-10-60-30 | TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Application des principes aux activités libérales - Dispositif de la retenue applicable aux auteurs des œuvres de l'esprit | 2024-10-09
+Actualité liée : 09/10/2024 : TVA - Conséquences de la jurisprudence de la Cour de justice de l'Union européenne sur les règles de TVA applicables au titre de la rémunération pour copie privée et de la rémunération équitable - Jurisprudences (CJUE, arrêt du 18 janvier 2017, aff. C-37/16, « SAWP » ; CJUE, arrêt du 21 janvier 2021, aff. C-501/19, « UCMR-ADA »)
+1
+L'article 285 bis du code général des impôts (CGI) institue, dans un objectif de simplification, un dispositif permettant de dispenser de toute obligation à l'égard de la taxe sur la valeur ajoutée (TVA) les personnes qui perçoivent des droits d'auteurs d'éditeurs, des organismes de gestion collective ou de producteurs.
+Selon ce dispositif, les éditeurs, les organismes de gestion collective et les producteurs opèrent sur les droits v
+
+--- BOI-TVA-LIQ-20-20 | TVA - Liquidation - Taux normal - Prestations de services imposables au taux normal | 2025-06-05
+Actualité liée : 05/06/2025 : TVA - Consultation publique - Suppression du taux réduit de TVA sur les abonnements d’électricité et de gaz et évolution de la définition d’énergie renouvelable (loi n° 2025-127 du 14 février 2025 de finances pour 2025, art. 20 et 32) - Rescrit - Publication urgente
+1
+D’une manière générale, lorsqu’un taux différent n’a pas été prévu par les textes législatifs ou réglementaires, les prestations de services sont soumises au taux normal.
+10
+Le taux normal de taxe sur la valeur ajoutée (TVA) s’applique notamment aux opérations d’achat, d’importation, d’acquisition intracommunautaire, de vente, de livraison, de courtage ou de façon portant sur les prestations énumérées dans le présent document.
+## I. Prestations de services à caractère social ou répondant à des be
+
+--- BOI-TVA-IMM-20-20-40 | TVA - Opérations concourant à la production ou à la livraison d'immeubles - Opérations immobilières réalisées dans le secteur du logement social - Opérations d'accession à la propriété assortie d'un prêt à remboursement différé | 2014-07-15
+1
+Le 9 du I et le II de l'article 278 sexies du code général des impôts (CGI) prévoient notamment l'application du taux réduit de la TVA aux livraisons et livraisons à soi-même d'immeubles, ainsi qu'aux travaux réalisés en application d'un contrat unique de construction de logement, dans le cadre d'une opération d'accession à la propriété sous le bénéfice d'un prêt à remboursement différé octroyé par un organisme associé collecteur de l'Union d'économie sociale du logement (UESL) mentionné à l'article L. 313-18 du code de la construction et de l'habitation (CCH).
+10
+Ce dispositif est applicable non seulement aux logements situés dans des immeubles collectifs, pour lesquels un montage utilisant un bail à construction était exclu, mais également aux logements individuels.
+## I. Présentation 
+
+--- BOI-TVA-DED-60-30 | TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations de la TVA initialement déduite afférente aux biens autres que les immobilisations et aux services | 2020-08-26
+1
+Le VI de l'article 207 de l'annexe II au CGI reprend pratiquement, en ce qui concerne les biens autres que les immobilisations et les services, le III de l'article 271 du CGI qui prévoit une régularisation des déductions :
+- si les marchandises ont disparu ;
+- lorsque l'opération n'est pas effectivement soumise à l'impôt.
+## I. Cas de régularisation
+10
+La déduction initialement opérée au titre de biens en stocks ou de services (notamment frais généraux) n'est définitivement acquise à l'assujetti que si le coût de ces biens et services constitue effectivement l'un des éléments du prix d'une opération imposable ouvrant droit à déduction. Dans l'hypothèse contraire, elle doit faire l'objet d'un reversement. Tel est le cas lorsque par exemple, du fait de sa disparition, un bien ne peut faire
+
+--- BOI-TVA-SECT-70-30-10 | TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Acquisition intracommunautaire - Le certificat fiscal | 2015-09-02
+1
+Conformément à l'article 242 terdecies de l'annexe II au code général des impôts (CGI), les acquéreurs d'un moyen de transport en provenance d'un autre État membre de la Communauté européenne sont tenus de faire viser par l'administration, le certificat fiscal prévu au V bis de l'article 298 sexies du CGI.
+Sur ce certificat, l'acquéreur précise s'il a réalisé une acquisition intracommunautaire taxable ou non et mentionne, le cas échéant, la TVA due au titre de cette opération.
+Des modèles particuliers de certificats sont prévus, selon que l'acquéreur est un assujetti qui dispose d'un numéro intracommunautaire d'identification à la TVA et qu'il acquitte la taxe sur une déclaration périodique de chiffre d'affaires (n° 1993-PRO ), ou une personne non habituellement redevable de la taxe qui 
+
+--- BOI-TVA-SECT-90-80 | TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquités - Obligations des redevables | 2022-02-16
+Actualité liée : 16/02/2022 : TVA - Modification des modalités de collecte des données fiscales et des données statistiques en matière d'échanges de biens entre Etats membres de l'Union européenne (loi n° 2021-1900 du 30 décembre 2021 de finances pour 2022, art. 30, I-15°, 16° et 24° et II)
+1
+Les négociants, qui appliquent le régime particulier de la marge bénéficiaire, de plein droit ou sur option, sont tenus à toutes les obligations des redevables de la TVA.
+Les textes prévoient en outre certaines obligations qui sont spécifiques aux utilisateurs de ce régime particulier.
+## I. Factures
+10
+En application de l'article 297 E du CGI, les assujettis-revendeurs qui appliquent le régime particulier de la marge (de plein droit ou sur option) ne peuvent pas faire apparaître la TVA sur leurs fact
+
+--- BOI-TVA-DECLA-40 | TVA - Régimes d’imposition et obligations déclaratives et comptables - Franchise de taxe | 2026-07-01
+1
+Afin de simplifier et d’alléger les obligations fiscales des petites entreprises, les dispositions de l’article 293-0 B du code général des impôts (CGI) à l’article 293 F du CGI instituent un régime de franchise en base de taxe sur la valeur ajoutée.
+10
+Le présent titre est consacré :
+à la franchise en base de droit commun (chapitre 1, BOI-TVA-DECLA-40-10) ;
+à la franchise en base européenne (chapitre 1.5, BOI-TVA-DECLA-40-15) ;
+à la franchise en base accordée aux avocats (chapitre 2, BOI-TVA-DECLA-40-20) ;
+à la franchise en base accordée aux auteurs d’œuvres de l’esprit et aux artistes (chapitre 3, BOI-TVA-DECLA-40-30) ;
+à la franchise accordée aux assujettis qui cumulent les activités d’avocat et d’auteur ou d’artiste-interprète (chapitre 4, BOI-TVA-DECLA-40-40) ;
+aux livraisons intrac
+
+--- BOI-TVA-IMM-30 | TVA - Opérations concourant à la production ou à la livraison d’immeubles - Opérations immobilières réalisées dans le secteur du logement intermédiaire | 2026-07-08
+Actualité liée : 08/07/2026 : TVA - Précisions et aménagements des conditions d’application du taux réduit au logement locatif intermédiaire (loi n° 2026-103 du 19 février 2026 de finances pour 2026, art. 98) - Mise à jour suite à consultation publique - Rescrit
+1
+Le taux réduit de la taxe sur la valeur ajoutée (TVA) de 10 % prévu à l’article 279-0 bis A du code général des impôts (CGI) (régime dit « du logement locatif intermédiaire ») s’applique aux livraisons de logements lorsque les conditions cumulatives suivantes sont remplies :
+les logements sont destinés à la location en exonération de la TVA, à des personnes physiques, en tant que résidence principale, les ressources des locataires et le montant des loyers ne devant pas excéder certains plafonds ;
+le destinataire de la livraison o
+
+--- BOI-TVA-DED-20-10-30 | TVA - Droits à déduction - Détermination des droits à déduction - Coefficient d'admission | 2012-09-12
+1
+Contrairement aux deux autres coefficients, qui dépendent de l'activité de l'assujetti et de l'utilisation qu'il fait des biens et services qu'il achète, le coefficient d'admission d'un bien ou d'un service dépend uniquement de la réglementation en vigueur. Il a en effet pour objet de traduire l'existence de dispositifs particuliers qui excluent de la déduction tout ou partie de la taxe afférente à certains biens ou services.
+Exemple : les exclusions au droit à déduction couvertes par la clause de gel figurant au deuxième alinéa de l'article 176 de la directive 2006/112/CE du conseil relative au système commun de la TVA.
+10
+Lorsqu'un bien ou un service ne fait l'objet d'aucune mesure d'exclusion, son coefficient d'admission est égal à l'unité. Ce coefficient est réduit, éventuellement ju
+
+================ RANDOM CHUNKS ================
+
+--- BOI-TVA-SECT-50-10-10#150 (215 tok) [2. Opérations exonérées avec possibilité d'option]
+Les opérations se rapportant à des créances qui ne font pas l’objet d’une cession ne sont pas visées par la mesure. Cela concerne : la gestion de créances lorsque celle-ci n’est pas consécutive à la cession des créances ; les opérations d’affacturage. Remarque 1 : Les services portant sur des créances cédées qui sont rendus par le cessionnaire ou pour son compte ne sont pas exclus de la possibilité d’option pour la taxation sauf, bien entendu, lorsque ces opérations se rapportent expressément à des créances que le cessionnaire a lui-même cédées. Remarque 2 : Les sociétés d’affacturage peuvent 
+
+--- BOI-TVA-CHAMP-50-10#1 (87 tok) []
+Le 2° de l'article 260 du code général des impôts (CGI) permet, sous certaines conditions, aux personnes qui donnent en location des locaux nus, d'acquitter la TVA sur leur demande. L'option s'applique dans les conditions définies à l'article 193 de l'annexe II au CGI, à l'article 194 de l'annexe II au CGI et à l'article 195 de l'annexe II au CGI.
+
+--- BOI-TVA-SECT-40-40#90.1 (438 tok) [A. Situation d’une prestation unique]
+Lorsque l’abonnement au service de presse en ligne est commercialisé au sein d’une offre avec un autre service, ou produit, ne pouvant être considéré comme accessoire, il s’agit d’une prestation unique seulement si les liens entre ces éléments sont suffisamment étroits pour caractériser une même opération formant un tout indissociable concourant à la réalisation d’une même opération au plan économique. L’existence d’une mutualisation entre les différents éléments non accessoires, qui se limite à améliorer les conditions d’exécution de l’ensemble des services concernés (contrat unique avec un i
+
+--- BOI-TVA-CHAMP-50-10#50 (95 tok) [2. Nécessité d'un accord entre le bailleur et le preneur non assujetti]
+Le b du 2° de l'article 260 du CGI subordonne en ce qui concerne les preneurs non assujettis l'exercice de l'option à la condition que le bail fasse mention expresse de l'option par le bailleur. Cette disposition impose de prévoir une clause particulière dans le contrat de bail. Cette clause traduit l'accord exprès du bailleur et du preneur non assujetti sur le paiement de la TVA.
+
+--- BOI-TVA-IMM-30#50.3 (177 tok) [A. Condition tenant à la destination des immeubles]
+Pour les résidences-services qui accueillent au moins 75 % de personnes âgées de 75 ans ou plus, un plafond spécifique est fixé. Il peut être augmenté de plafonds supplémentaires en cas de fourniture de services spécifiques (CGI, ann. III, art. 89, II-2°). Remarque : Conformément à l’article L. 302-16-1 du CCH, la production et la mise en location de logements intermédiaires font l’objet d’une information de l’administration à partir du dépôt de la demande de permis de construire ou, en cas de vente en l’état futur d’achèvement (VEFA), de l’acquisition, jusqu’à l’expiration de la durée au cour
+
+--- BOI-TVA-CHAMP-10-20-10-20#510 (102 tok) [B. Règles applicables aux laboratoires départementaux vétérinaires ou d’analyse]
+Les « prestations » que les laboratoires sont amenés à effectuer pour le compte du département dont ils sont un service sont des opérations internes, c’est-à-dire réalisées au sein de la même entité juridique, qui ne sont pas, de ce fait, imposables à la TVA. En revanche, toutes les analyses réalisées au profit de tiers (y compris l'État) doivent être soumises à la TVA dans les conditions de droit commun.
+
+--- BOI-TVA-BASE-10-10-50#315 (446 tok) [1. Principes]
+Dans le cas du versement d’une indemnité globale, seule la fraction de cette indemnité pouvant s’analyser comme la contrepartie d’une prestation de services individualisée rendue par l’agent commercial au profit de son mandant doit être soumise à la TVA (sous réserve de pouvoir ventiler la part de l’indemnité réparant un préjudice de celle venant en contrepartie d’une prestation de services individualisée rendue au profit du mandant dans le cas du versement d’une indemnité globale et forfaitaire) : les reversements par la société Électricité de France (EDF) aux entreprises locales de distribut
+
+--- BOI-TVA-DECLA-20-30-40-30#170 (306 tok) [a. Conditions d’identification et de moralité fiscale]
+En application du II de l’article 289 A bis du CGI, les mandataires doivent remplir les conditions cumulatives suivantes : être établis et identifiés à la TVA en France depuis au moins un an ; avoir souscrit des déclarations de TVA en leur nom propre et pour leur propre compte depuis au moins un an ; être identifiés en tant que mandataire à l’international par le service des impôts des entreprises dont elles relèvent ; n’avoir commis ni eux-mêmes ni, lorsqu’il s’agit de personnes morales, aucun de leurs dirigeants, aucune infraction grave ou répétée aux dispositions fiscales ; n’avoir fait l’o
+
+--- BOI-TVA-PROCD#130 (129 tok) [D. Intervention sur place]
+Les dispositions de l'article L. 80 K du LPF prévoient que les agents des finances publiques ou des douanes peuvent, selon les modalités définies par l'article L. 80 F du LPF et l'article L. 80 G du LPF, se faire présenter les registres et les factures ainsi que tous les documents pouvant se rapporter aux biens placés ou destinés à être placés dans un entrepôt fiscal et aux opérations et prestations afférentes à ces biens. Ils peuvent également procéder à la constatation des éléments physiques de l'exploitation.
+
+--- BOI-TVA-SECT-90-10#300-310 (275 tok) [A. Définition communautaire des objets de collection]
+Le 1 de l’article 103 de la directive 2006/112/CE du Conseil du 28 novembre 2006 dispose que les États membres peuvent prévoir que le taux réduit ou l'un des taux réduits, qu'ils appliquent conformément à l'article 98 de la directive 2006/112/CE du Conseil du 28 novembre 2006 et de l'article 99 de la directive 2006/112/CE du Conseil du 28 novembre 2006, s'applique également aux importations d'objets d'art, de collection ou d'antiquité tels que définis aux points 2, 3 et 4 du paragraphe 1 de l'article 311 de la directive 2006/112/CE du Conseil du 28 novembre 2006.
+Le point 3 du paragraphe 1 de 
+
+--- BOI-TVA-DECLA-30-10-30#45 (221 tok) [B. Logiciels ou systèmes de caisse concernés]
+Les logiciels ou systèmes de caisse dits « libres » ou développés en interne sont également concernés par l’obligation. Un logiciel libre est un logiciel dont les utilisateurs ont un libre usage, une libre étude, une libre modification et une libre distribution. Un logiciel propriétaire, au contraire, ne permet ni légalement ni techniquement d’exercer ces quatre libertés, qui permettent aux utilisateurs d’adapter le logiciel à leurs besoins spécifiques. Un logiciel développé en interne est un logiciel développé par l’assujetti lui-même ou par une société membre du groupe ou par un intégrateur 
+
+--- BOI-TVA-IMM-20-20-50#110 (61 tok) [2. Livraisons de logements]
+Sont concernées les livraisons de logements neufs à un OFS ainsi que, lorsqu’elles sont soumises à la TVA en raison de l’option exercée par le vendeur (BOI-TVA-IMM-10-10-10-30), des livraisons à un OFS de logements achevés depuis plus de cinq ans.
+
+--- BOI-TVA-CHAMP-10-10-60-20#310 (75 tok) [3. Sociétés intersociales ou communes à différentes catégories]
+Il s'agit, notamment, des sociétés suivantes : ARP : société civile des auteurs, réalisateurs, producteurs ; SPRE : société civile pour la perception de la rémunération équitable de la communication au public des phonogrammes du commerce ; COPIE-FRANCE : société pour la rémunération de la copie privée.
+
+--- BOI-TVA-SECT-20-30#90-100 (288 tok) [V. Régime des coproductions]
+Pour les films en coproduction, les déductions opérées sur la TVA applicable aux recettes d'exploitation ne peuvent être exercées que par le ou les coproducteurs titulaires des factures d'achat délivrées par les fournisseurs et portant mention de la TVA y afférente (CGI, art. 271, II). Tout coproducteur qui ne serait pas en possession de factures régulièrement établies à son nom se trouverait privé du droit à déduction. Ainsi, lorsque le producteur délégué est titulaire de toutes les factures de biens et de services utilisés pour la réalisation du film, il est seul fondé à déduire la TVA menti
+
+--- BOI-TVA-IMM-10-20-10#390 (323 tok) [III. Bail a construction]
+L'article L. 251-2 du code de la construction et de l'habitation prévoit que les parties conviennent de leurs droits respectifs sur les constructions réalisées par le preneur et que, faute de stipulations contraires, les améliorations, c'est-à-dire les constructions édifiées par le preneur, reviennent au bailleur à la fin du bail. Dès lors, au même titre, s'il en est prévu, que les loyers versés par le preneur, la valeur des constructions revenant au bailleur à la fin du bail constitue la contrepartie de la mise à disposition du terrain au profit du preneur. Les parties sont libres de détermin
+
+--- BOI-TVA-DECLA-20-20-20-20#110-140 (348 tok) [A. Conditions d'obtention de l'agrément]
+L'agrément est accordé au logiciel d'édition. Il appartient donc à son concepteur (redevables, cabinets comptables, centres de gestion ou associations agréés, sociétés de services informatiques, etc.) de le solliciter.
+La demande doit être adressée, à la Direction générale des finances publiques - Bureau GF 2A. Elle est accompagnée d'un dossier comprenant : - un descriptif sommaire du logiciel utilisé (en précisant son système d'exploitation) ; - un CD-ROM, accompagné du mode d'emploi et d'installation ; - un modèle de déclaration éditée comprenant les éléments relatifs à l'identification de l
+
+--- BOI-TVA-DECLA-40-10-20#180 (168 tok) [2. Dépassement des plafonds en cours d’année]
+Parallèlement, les intéressés peuvent exercer le droit à déduction de : la taxe comprise dans les dépenses lorsque le droit à déduction a pris naissance à compter de la date à laquelle ils sont devenus redevables ; la taxe dont la déduction est accordée au titre du crédit de départ (BOI-TVA-DED-60-40). Il est précisé que les immobilisations dont la livraison est intervenue avant le 1 er jour du mois à compter duquel l’assujetti est devenu redevable sont considérées, pour la détermination du crédit de départ, comme étant en cours d’utilisation. Les droits à déduction correspondants sont exercés
+
+--- BOI-TVA-IMM-10-20-20#130-140 (106 tok) [C. Bail à construction]
+Le fait générateur du bail à construction intervient dans les conditions de droit commun, c'est-à-dire en l'espèce à la prise d'effet du bail.
+Pour le bail à construction, le c bis du 2 de l'article 269 du CGI précise que l'exigibilité de la taxe intervient lors de la conclusion du bail s'agissant de la valeur du droit de reprise visée au 5 de l'article 266 du CGI et, s'il y a lieu, lors de l'encaissement pour les loyers.
+
+--- BOI-TVA-DECLA-20-30-40-10#80 (294 tok) [1. Choix du représentant fiscal]
+Toute latitude est laissée à l’assujetti établi hors de l’UE dans le choix de son représentant fiscal. Toutefois, celui-ci doit être un assujetti à la TVA établi en France (filiale de l’entreprise établie hors de l’UE, client ou fournisseur français, commissionnaire en douane agréé, commerçant, industriel, établissement bancaire réalisant des opérations imposables de plein droit ou sur option, entreprise spécialisée dans la représentation fiscale), dûment connu à ce titre de la direction générale des finances publiques. En pratique, il devra être connu de l’administration comme redevable de la
+
+--- BOI-TVA-DED-50-20-20#130-160 (175 tok) [III. Les entreprises saisonnières]
+(150)
+En application des dispositions de l'article 242-0 C de l'annexe II au CGI, les entreprises peuvent déposer une demande de remboursement de crédit de TVA au terme de chaque mois ou trimestre civil dès lors qu'elle porte sur un montant minimum de 760 €. Exemple : Dans ces conditions, une entreprise saisonnière qui interrompt son activité en septembre et se trouve en situation créditrice : - peut déposer une demande de remboursement de crédit de TVA dès le mois d'octobre si elle dépose des déclarations de TVA mensuelles ; - devra attendre la fin du quatrième trimestre pour pouvoir déposer 
