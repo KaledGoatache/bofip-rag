@@ -1,0 +1,18 @@
+=== 19:25:04 checks
+=== 19:25:04 ollama pull qwen2.5:7b-instruct
+=== 19:25:05 uv sync
+=== 19:25:05 chunk + index (first run downloads embedding + reranker models, ~1.5 GB)
+=== 19:29:59 exact model versions
+=== 19:30:00 smoke test: q001 (cited answer), q027 (calc + tool call), q038 (refusal)
+=== 19:32:34 retrieval comparison
+=== 19:33:01 quick mode done
+=== 20:04:59 checks
+=== 20:04:59 ollama pull qwen2.5:7b-instruct
+=== 20:05:00 uv sync
+=== 20:05:01 chunk + index (first run downloads embedding + reranker models, ~1.5 GB)
+=== 20:09:32 smoke test: q001 (cited answer), q027 (calc + tool call), q038 (refusal)
+=== 20:12:47 retrieval comparison
+=== 20:13:15 exact model versions (after the smoke test, so the reranker is in the HF cache)
+=== 20:13:16 eval: agent + hybrid_rerank (required run)
+=== 20:38:07 eval: plain RAG + hybrid_rerank
+=== 20:45:16 done. Results: eval/results.jsonl, eval/summary.json, eval/runs/rag_hybrid_rerank/, eval/experiments.md, eval/logs/

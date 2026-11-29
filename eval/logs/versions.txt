@@ -1,0 +1,7 @@
+date: 2026-11-29T19:13:15Z
+machine: Apple M4, 16 GB
+ollama: ollama version is 0.40.19
+NAME                   ID              SIZE      MODIFIED      
+qwen2.5:7b-instruct    845dbda0ea48    4.7 GB    8 minutes ago    
+cross-encoder/mmarco-mMiniLMv2-L12-H384-v1: commit 1427fd652930e4ba29e8149678df786c240d8825
+intfloat/multilingual-e5-base: commit d128750597153bb5987e10b1c3493a34e5a4502a
