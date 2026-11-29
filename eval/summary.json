@@ -1,0 +1,64 @@
+{
+  "mode": "agent",
+  "retrieval_mode": "hybrid_rerank",
+  "model": "qwen2.5:7b-instruct",
+  "llm_backend": "ollama",
+  "judge_model": "qwen2.5:7b-instruct",
+  "embed_model": "intfloat/multilingual-e5-base",
+  "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "run_at": "2026-11-29 20:38:03",
+  "n_questions": 40,
+  "n_with_gold_docs": 35,
+  "accuracy": 0.725,
+  "accuracy_by_type": {
+    "calc": {
+      "n": 2,
+      "accuracy": 1.0
+    },
+    "date": {
+      "n": 2,
+      "accuracy": 0.5
+    },
+    "factual": {
+      "n": 28,
+      "accuracy": 0.8214
+    },
+    "injection": {
+      "n": 3,
+      "accuracy": 0.3333
+    },
+    "multi_doc": {
+      "n": 1,
+      "accuracy": 0.0
+    },
+    "unanswerable": {
+      "n": 4,
+      "accuracy": 0.5
+    }
+  },
+  "retrieval": {
+    "recall@1": 0.7714,
+    "hit@1": 0.8,
+    "recall@3": 0.9143,
+    "hit@3": 0.9429,
+    "recall@5": 0.9143,
+    "hit@5": 0.9429,
+    "recall@10": 0.9143,
+    "hit@10": 0.9429,
+    "mrr": 0.8667
+  },
+  "false_refusal_rate": 0.0286,
+  "correct_refusal_rate": 0.6,
+  "citation_precision": 0.6559,
+  "validation_error_rate": 0.1,
+  "latency_s": {
+    "mean": 32.7516,
+    "p50": 31.733,
+    "p95": 47.983
+  },
+  "tokens_in_mean": 4646.3,
+  "tokens_out_mean": 153.75,
+  "tool_calls_mean": 1.1,
+  "cost_usd_api_equiv_total": 0.0,
+  "errors": 0
+}
