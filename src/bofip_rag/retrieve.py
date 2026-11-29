@@ -173,6 +173,7 @@ class Retriever:
         mode: str = "hybrid_rerank",
         division: str | None = None,
         since: str | None = None,
+        sort: str = "relevance",
     ) -> list[Hit]:
         assert mode in MODES, mode
         k = k or settings.final_k
@@ -220,6 +221,8 @@ class Retriever:
                     ranks=ranks[i],
                 )
             )
+        if sort == "recent":  # "latest ..." questions: keep relevant hits, newest first
+            hits.sort(key=lambda h: h.valid_from, reverse=True)
         return hits
 
     def get_document(self, doc_id: str, max_chars: int = 6000) -> dict | None:

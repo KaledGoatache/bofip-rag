@@ -112,6 +112,7 @@ def tool_specs() -> list[dict]:
                         "division": {"type": "string", "enum": _divisions(),
                                      "description": "Optionnel. CHAMP=champ d'application, BASE=base, LIQ=liquidation/taux, DED=déductions, DECLA=régimes et déclarations, SECT=secteurs, etc."},
                         "since": {"type": "string", "description": "Optionnel. Date minimale de validité, AAAA ou AAAA-MM-JJ (ex. questions 'depuis 2024')."},
+                        "sort": {"type": "string", "enum": ["relevance", "recent"], "description": "Optionnel. 'recent' pour les questions 'la plus récente', 'dernière publication'."},
                     },
                     "required": ["query"],
                 },
@@ -162,7 +163,8 @@ def run_tool(name: str, args: dict, sources: Sources, trace: Trace, retrieval_mo
     try:
         if name == "search_bofip":
             hits = get_retriever().search(
-                args.get("query", ""), mode=retrieval_mode, division=args.get("division") or None, since=args.get("since") or None
+                args.get("query", ""), mode=retrieval_mode, division=args.get("division") or None,
+                since=args.get("since") or None, sort=args.get("sort") or "relevance",
             )
             trace.retrieved += [h.chunk_id for h in hits]
             tags = sources.add(hits)

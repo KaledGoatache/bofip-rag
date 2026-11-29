@@ -57,6 +57,8 @@ def test_retrieval_and_filters(env):
     assert r.search("taux normal de TVA 20 %", mode="bm25")[0].doc_id == "BOI-TVA-LIQ-30-10"
     assert all(h.division == "DED" for h in r.search("facture", division="DED"))
     assert all(h.valid_from >= "2024" for h in r.search("tva", since="2024"))
+    rec = [h.valid_from for h in r.search("tva", sort="recent")]
+    assert rec == sorted(rec, reverse=True)
 
 
 def test_agent_result_fields(env):
