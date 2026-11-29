@@ -259,8 +259,12 @@ def answer(question: str, mode: str = "agent", retrieval_mode: str = "hybrid_rer
                 if c.name == "compute_vat" and not sources.hits:
                     # The model may call compute_vat in the same turn as its first search, with a guessed
                     # rate (q027: 20 % instead of 10 %). Make it read the rate in the sources first.
-                    out = "Refusé : cherche d'abord le taux applicable avec search_bofip, puis rappelle compute_vat avec ce taux."
+                    # Instead of only refusing, search on its behalf and hand back the sources with the
+                    # instruction, so the next turn has the rate in context.
                     trace.tool_calls.append({"name": c.name, "args": c.arguments, "latency_s": 0.0, "n_results": 0, "blocked": True})
+                    found = run_tool("search_bofip", {"query": question}, sources, trace, retrieval_mode)
+                    out = ("Calcul refusé : le taux n'était pas encore vérifié dans les sources. Sources trouvées :\n"
+                           f"{found}\n\nRappelle compute_vat avec le taux indiqué par ces sources.")
                 else:
                     out = run_tool(c.name, c.arguments, sources, trace, retrieval_mode)
                     if c.name == "compute_vat":
@@ -272,6 +276,24 @@ def answer(question: str, mode: str = "agent", retrieval_mode: str = "hybrid_rer
                     tool_msg["tool_name"] = c.name
                 messages.append(tool_msg)
             trace.steps.append({"step": step + 1, "tool_calls": [{"name": c.name, "args": c.arguments} for c in r.tool_calls]})
+        # guardrail: a blocked calculation the model never redid. Small models then do the maths in
+        # their head (q027: "11 €"). Ask only for the rate stated in the sources, then compute it here.
+        blocked = [t for t in trace.tool_calls if t.get("blocked")]
+        if blocked and not extra and sources.hits:
+            ask = [{"role": "system", "content": "Tu lis des extraits du BOFiP et tu réponds uniquement en JSON."},
+                   {"role": "user", "content": f"Question : {question}\n\nSOURCES :\n{sources.render()}\n\n"
+                    "Quel taux de TVA (en %) s'applique à cette opération ? Ne retiens un taux réduit que si une "
+                    "source le prévoit explicitement pour ce type d'opération ; sinon c'est le taux normal de 20 % "
+                    "(CGI, art. 278 : taux applicable à toutes les opérations pour lesquelles aucun autre taux n'est prévu). "
+                    'JSON : {"rate": nombre}'}]
+            r = llm.chat(ask, schema={"type": "object", "properties": {"rate": {"type": "number"}}, "required": ["rate"]})
+            trace.log_llm(r, "rate_from_sources")
+            try:
+                args = {**blocked[-1]["args"], "rate": float(json.loads(r.content)["rate"])}
+                extra.append(run_tool("compute_vat", args, sources, trace, retrieval_mode))
+                trace.steps.append({"step": "guardrail", "note": f"calcul refait avec le taux des sources : {args['rate']} %"})
+            except (ValueError, KeyError, TypeError):
+                pass  # no usable rate: answer without a calculation rather than with a guessed one
         # guardrail: never answer ungrounded
         if not sources.hits:
             run_tool("search_bofip", {"query": question}, sources, trace, retrieval_mode)
