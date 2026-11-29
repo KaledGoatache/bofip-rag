@@ -7,8 +7,5 @@ data/raw/
 data/index/
 data/*.parquet
 data/stats.json
-eval/results*.jsonl
-eval/summary*.json
-eval/summary*.md
-eval/runs/
 .DS_Store
+eval/logs/ollama.log
