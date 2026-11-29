@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/index/
+data/*.parquet
+data/stats.json
+eval/results*.jsonl
+eval/summary*.json
+eval/summary*.md
+eval/runs/
+.DS_Store
