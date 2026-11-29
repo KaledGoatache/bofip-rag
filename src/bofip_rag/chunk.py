@@ -90,18 +90,35 @@ def split_units(text: str) -> list[Unit]:
     return units
 
 
-def _split_long(text: str) -> list[str]:
-    sents = SENT_RE.split(text)
-    pieces, cur = [], []
-    for s in sents:
-        cur.append(s)
+def _pack(pieces: list[str], overlap: int) -> list[str]:
+    out, cur = [], []
+    for p in pieces:
+        cur.append(p)
         if approx_tokens(" ".join(cur)) >= TARGET_TOKENS:
-            pieces.append(" ".join(cur))
-            cur = cur[-OVERLAP_SENTENCES:] if OVERLAP_SENTENCES else []
-    # leftover sentences beyond the overlap carried from the previous piece
-    if cur and (not pieces or len(cur) > OVERLAP_SENTENCES):
-        pieces.append(" ".join(cur))
-    return pieces or [text]
+            out.append(" ".join(cur))
+            cur = cur[-overlap:] if overlap else []
+    if cur and (not out or len(cur) > overlap):
+        out.append(" ".join(cur))
+    return out
+
+
+def _split_long(text: str) -> list[str]:
+    """Sentence split first. BOFiP lists ("; - ...") and case-law citations often have no
+    capitalised sentence starts, so fall back to ';' boundaries, then to word windows."""
+    pieces = _pack(SENT_RE.split(text), OVERLAP_SENTENCES)
+    out = []
+    for p in pieces:
+        if approx_tokens(p) <= MAX_TOKENS:
+            out.append(p)
+            continue
+        sub = _pack(re.split(r"(?<=[;:])\s+", p), 1)
+        for q in sub:
+            if approx_tokens(q) <= MAX_TOKENS:
+                out.append(q)
+            else:  # hard word windows, ~300 words with 30 words overlap
+                w = q.split()
+                out += [" ".join(w[i : i + 300]) for i in range(0, max(1, len(w) - 30), 270)]
+    return out or [text]
 
 
 def chunk_document(doc: dict) -> list[Chunk]:
@@ -142,7 +159,8 @@ def chunk_document(doc: dict) -> list[Chunk]:
             continue
         size = sum(approx_tokens(g.text) for g in group)
         crosses_top = group and u.top_heading != group[-1].top_heading and size >= MIN_TOKENS
-        if group and (size + t > TARGET_TOKENS or crosses_top):
+        tiny = t < 30 and size + t <= MAX_TOKENS  # one-liners ("(20)", cross-refs) stay with the previous paragraph
+        if group and not tiny and (size + t > TARGET_TOKENS or crosses_top):
             flush_group()
         group.append(u)
     flush_group()

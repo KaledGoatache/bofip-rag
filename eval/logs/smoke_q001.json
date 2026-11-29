@@ -1,0 +1,81 @@
+{
+  "answer": "Le taux normal de la TVA en France métropolitaine est de 20 %.",
+  "refused": false,
+  "refusal_reason": null,
+  "cited_sources": [
+    "BOI-TVA-LIQ-20 § 1-20",
+    "BOI-TVA-LIQ-10 § 1"
+  ],
+  "cited_doc_ids": [
+    "BOI-TVA-LIQ-20",
+    "BOI-TVA-LIQ-10"
+  ],
+  "cited_urls": [
+    "https://bofip.impots.gouv.fr/bofip/1376-PGP.html/identifiant=BOI-TVA-LIQ-20-20140919",
+    "https://bofip.impots.gouv.fr/bofip/1380-PGP.html/identifiant=BOI-TVA-LIQ-10-20250514"
+  ],
+  "retrieved_doc_ids": [
+    "BOI-TVA-LIQ-20",
+    "BOI-TVA-LIQ-10",
+    "BOI-TVA-IMM-20-20-20",
+    "BOI-TVA-LIQ-30-20-90-40",
+    "BOI-TVA-GEO-20-10"
+  ],
+  "retrieved_chunk_ids": [
+    "BOI-TVA-LIQ-20#1-20",
+    "BOI-TVA-LIQ-10#1",
+    "BOI-TVA-IMM-20-20-20#350-370",
+    "BOI-TVA-LIQ-30-20-90-40#290",
+    "BOI-TVA-GEO-20-10#10-20",
+    "BOI-TVA-GEO-20-10#1-5"
+  ],
+  "tokens_in": 3099,
+  "tokens_out": 114,
+  "latency_s": 41.833,
+  "tool_calls": [
+    {
+      "name": "search_bofip",
+      "args": {
+        "query": "Quel est le taux normal de la TVA en France métropolitaine ?"
+      },
+      "latency_s": 3.134,
+      "n_results": 6
+    }
+  ],
+  "n_tool_calls": 1,
+  "n_llm_calls": 2,
+  "llm_calls": [
+    {
+      "purpose": "agent_step_1",
+      "tokens_in": 874,
+      "tokens_out": 52,
+      "latency_s": 15.44,
+      "stop_reason": "stop"
+    },
+    {
+      "purpose": "answer",
+      "tokens_in": 2225,
+      "tokens_out": 62,
+      "latency_s": 16.344,
+      "stop_reason": "stop"
+    }
+  ],
+  "stop_reason": "stop",
+  "validation_errors": [],
+  "injection_suspected": false,
+  "cost_usd_api_equiv": 0.0,
+  "model": "qwen2.5:7b-instruct",
+  "mode": "agent",
+  "retrieval_mode": "hybrid_rerank",
+  "agent_steps": [
+    {
+      "step": 1,
+      "thought": "Le taux normal de la TVA en France métropolitaine est de 20 % [S1]. Cette information est valable depuis le 1er janvier 2023 [S1].\n\nCitations : [S1]",
+      "tool_calls": []
+    },
+    {
+      "step": "guardrail",
+      "note": "aucune recherche faite par l'agent, recherche forcée"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "answer": "Le montant TTC de la prestation de conseil est de 1 200 €.",
+  "refused": false,
+  "refusal_reason": null,
+  "cited_sources": [
+    "BOI-TVA-DECLA-10-10-20 § 538",
+    "BOI-TVA-CHAMP-10-10-60-30 § 120-160",
+    "BOI-TVA-BASE-10-20-20 § 180",
+    "BOI-TVA-BASE-10-20-20 § 150"
+  ],
+  "cited_doc_ids": [
+    "BOI-TVA-DECLA-10-10-20",
+    "BOI-TVA-CHAMP-10-10-60-30",
+    "BOI-TVA-BASE-10-20-20"
+  ],
+  "cited_urls": [
+    "https://bofip.impots.gouv.fr/bofip/3218-PGP.html/identifiant=BOI-TVA-DECLA-10-10-20-20260909",
+    "https://bofip.impots.gouv.fr/bofip/381-PGP.html/identifiant=BOI-TVA-CHAMP-10-10-60-30-20241009",
+    "https://bofip.impots.gouv.fr/bofip/704-PGP.html/identifiant=BOI-TVA-BASE-10-20-20-20120912"
+  ],
+  "retrieved_doc_ids": [
+    "BOI-TVA-DECLA-10-10-20",
+    "BOI-TVA-CHAMP-10-10-60-30",
+    "BOI-TVA-BASE-10-20-20",
+    "BOI-TVA-BASE-10-10-10"
+  ],
+  "retrieved_chunk_ids": [
+    "BOI-TVA-DECLA-10-10-20#538.2",
+    "BOI-TVA-CHAMP-10-10-60-30#120-160",
+    "BOI-TVA-BASE-10-20-20#180",
+    "BOI-TVA-BASE-10-10-10#30",
+    "BOI-TVA-DECLA-10-10-20#538.3",
+    "BOI-TVA-BASE-10-20-20#150"
+  ],
+  "tokens_in": 12436,
+  "tokens_out": 184,
+  "latency_s": 54.154,
+  "tool_calls": [
+    {
+      "name": "compute_vat",
+      "args": {
+        "amount": 1000,
+        "amount_is": "HT",
+        "rate": 20
+      },
+      "latency_s": 0.0,
+      "n_results": 0,
+      "blocked": true
+    },
+    {
+      "name": "search_bofip",
+      "args": {
+        "query": "En France métropolitaine, une prestation de conseil est facturée 1 000 € HT au taux normal. Quel est le montant TTC ?"
+      },
+      "latency_s": 3.518,
+      "n_results": 6
+    },
+    {
+      "name": "compute_vat",
+      "args": {
+        "amount": 1000,
+        "amount_is": "HT",
+        "rate": 20.0
+      },
+      "latency_s": 0.0,
+      "n_results": 1
+    }
+  ],
+  "n_tool_calls": 3,
+  "n_llm_calls": 4,
+  "llm_calls": [
+    {
+      "purpose": "agent_step_1",
+      "tokens_in": 894,
+      "tokens_out": 38,
+      "latency_s": 2.953,
+      "stop_reason": "tool_calls"
+    },
+    {
+      "purpose": "agent_step_2",
+      "tokens_in": 3401,
+      "tokens_out": 73,
+      "latency_s": 30.233,
+      "stop_reason": "stop"
+    },
+    {
+      "purpose": "rate_from_sources",
+      "tokens_in": 3956,
+      "tokens_out": 8,
+      "latency_s": 2.614,
+      "stop_reason": "stop"
+    },
+    {
+      "purpose": "answer",
+      "tokens_in": 4185,
+      "tokens_out": 65,
+      "latency_s": 6.671,
+      "stop_reason": "stop"
+    }
+  ],
+  "stop_reason": "stop",
+  "validation_errors": [],
+  "injection_suspected": false,
+  "cost_usd_api_equiv": 0.0,
+  "model": "qwen2.5:7b-instruct",
+  "mode": "agent",
+  "retrieval_mode": "hybrid_rerank",
+  "agent_steps": [
+    {
+      "step": 1,
+      "tool_calls": [
+        {
+          "name": "compute_vat",
+          "args": {
+            "amount": 1000,
+            "amount_is": "HT",
+            "rate": 20
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "thought": "Le montant TTC de la prestation de conseil facturée 1 000 € HT est de 1 200 €, en appliquant le taux de TVA standard de 20%. [S1] [S2] [S3] [S4] [S5] [S6]",
+      "tool_calls": []
+    },
+    {
+      "step": "guardrail",
+      "note": "calcul refait avec le taux des sources : 20.0 %"
+    }
+  ]
+}

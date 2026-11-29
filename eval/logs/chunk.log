@@ -1,0 +1,9 @@
+Wrote 6665 chunks from 490 docs -> data/chunks.parquet
+count    6665.0
+mean      256.0
+std       129.0
+min        22.0
+25%       146.0
+50%       243.0
+75%       357.0
+max       596.0

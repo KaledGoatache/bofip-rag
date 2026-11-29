@@ -116,13 +116,13 @@ uv run python eval/experiments.py full --grid rag:bm25 rag:hybrid_rerank agent:h
 Judge caveat: by default the judge is the same local model as the generator (self-judging bias).
 Spot-check ~10 verdicts by hand and report the agreement rate.
 
-## Models (fill exact versions before the freeze)
+## Models (versions used for the 29 Nov 2026 benchmark, from `eval/logs/versions.txt`)
 
 | Role | Model | Version / digest |
 |---|---|---|
-| Generator + judge | `qwen2.5:7b-instruct` (Ollama, Q4_K_M) | `ollama show qwen2.5:7b-instruct` → TODO |
-| Embeddings | `intfloat/multilingual-e5-base` | HF commit TODO |
-| Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | HF commit TODO |
+| Generator + judge | `qwen2.5:7b-instruct` (Ollama, Q4_K_M) | Ollama digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e` (7.6B, Q4_K_M, Ollama 0.40.19) |
+| Embeddings | `intfloat/multilingual-e5-base` | HF commit `d128750597153bb5987e10b1c3493a34e5a4502a` |
+| Reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` | HF commit `1427fd652930e4ba29e8149678df786c240d8825` |
 
 Python dependencies are pinned in `uv.lock`.
 
