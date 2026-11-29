@@ -32,7 +32,18 @@ uv run bofip chunk 2>&1 | tee "$LOG/chunk.log"
 uv run bofip index 2>&1 | tee "$LOG/index.log"
 uv run bofip stats --sample 20 > "$LOG/stats_sample.log" 2>&1
 
-step "exact model versions"
+step "smoke test: q001 (cited answer), q027 (calc + tool call), q038 (refusal)"
+for id in q001 q027 q038; do
+  q=$(uv run python -c "import json,sys; print(next(json.loads(l)['question'] for l in open('eval/golden.jsonl') if l.strip() and json.loads(l)['id']=='$id'))")
+  echo "--- $id: $q"
+  uv run bofip ask "$q" --full > "$LOG/smoke_$id.json" 2>"$LOG/smoke_$id.err" || echo "FAILED, see $LOG/smoke_$id.err"
+  uv run python -c "import json; r=json.load(open('$LOG/smoke_$id.json')); print(r['answer']); print('sources:', r['cited_sources']); print('tools:', [t['name'] for t in r['tool_calls']], '| refused:', r['refused'], '|', r['latency_s'], 's')" || true
+done
+
+step "retrieval comparison"
+uv run python eval/experiments.py retrieval 2>&1 | tee "$LOG/experiments_retrieval.log"
+
+step "exact model versions (after the smoke test, so the reranker is in the HF cache)"
 {
   echo "date: $(date -u +%FT%TZ)"
   echo "machine: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || uname -m), $(( $(sysctl -n hw.memsize 2>/dev/null || echo 0) / 1073741824 )) GB"
@@ -49,17 +60,6 @@ for repo in scan_cache_dir().repos:
         print(f"{repo.repo_id}: commit {revs[-1].commit_hash}")
 PY
 } 2>&1 | tee "$LOG/versions.txt"
-
-step "smoke test: q001 (cited answer), q027 (calc + tool call), q038 (refusal)"
-for id in q001 q027 q038; do
-  q=$(uv run python -c "import json,sys; print(next(json.loads(l)['question'] for l in open('eval/golden.jsonl') if l.strip() and json.loads(l)['id']=='$id'))")
-  echo "--- $id: $q"
-  uv run bofip ask "$q" --full > "$LOG/smoke_$id.json" 2>"$LOG/smoke_$id.err" || echo "FAILED, see $LOG/smoke_$id.err"
-  uv run python -c "import json; r=json.load(open('$LOG/smoke_$id.json')); print(r['answer']); print('sources:', r['cited_sources']); print('tools:', [t['name'] for t in r['tool_calls']], '| refused:', r['refused'], '|', r['latency_s'], 's')" || true
-done
-
-step "retrieval comparison"
-uv run python eval/experiments.py retrieval 2>&1 | tee "$LOG/experiments_retrieval.log"
 
 [ "$QUICK" = "--quick" ] && { step "quick mode done"; exit 0; }
 

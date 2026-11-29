@@ -256,9 +256,15 @@ def answer(question: str, mode: str = "agent", retrieval_mode: str = "hybrid_rer
                 break
             messages.append(r.raw_message or {"role": "assistant", "content": r.content})
             for c in r.tool_calls:
-                out = run_tool(c.name, c.arguments, sources, trace, retrieval_mode)
-                if c.name == "compute_vat":
-                    extra.append(out)
+                if c.name == "compute_vat" and not sources.hits:
+                    # The model may call compute_vat in the same turn as its first search, with a guessed
+                    # rate (q027: 20 % instead of 10 %). Make it read the rate in the sources first.
+                    out = "Refusé : cherche d'abord le taux applicable avec search_bofip, puis rappelle compute_vat avec ce taux."
+                    trace.tool_calls.append({"name": c.name, "args": c.arguments, "latency_s": 0.0, "n_results": 0, "blocked": True})
+                else:
+                    out = run_tool(c.name, c.arguments, sources, trace, retrieval_mode)
+                    if c.name == "compute_vat":
+                        extra.append(out)
                 tool_msg = {"role": "tool", "content": out}
                 if llm.backend == "openai":
                     tool_msg["tool_call_id"] = c.id
