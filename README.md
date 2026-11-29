@@ -2,12 +2,12 @@
 
 An assistant for accountants that answers VAT doctrine questions over ~500 documents of the
 **BOFiP-Impôts, série TVA** (DGFiP, "publications en vigueur", data.gouv.fr), with hybrid retrieval,
-reranking, cited answers, a small tool-using agent, full telemetry, and a scored golden set.
+reranking, cited answers, a small tool-using agent, telemetry, and a golden set for evaluation.
 Everything runs on a laptop with a local model through Ollama. No API key needed.
 
-> Status: pipeline written and tested end to end **offline** on a synthetic fixture with mock models
-> (`uv run pytest -q`). It has not yet been run on the real corpus or real models. First run on a Mac
-> is step 1 below.
+> Status: the real BOFiP TVA snapshot has been ingested and chunked, and the golden set has been
+> checked against it. End-to-end tests use a synthetic fixture with mock models (`uv run pytest -q`).
+> Real-model evaluation is pending.
 
 ## Quickstart (macOS, 16 GB RAM)
 
@@ -84,14 +84,18 @@ chunks.parquet ──► BM25 (bm25s, French stemmer, stopwords, accent folding)
 
 ## Evaluation
 
-`eval/golden.jsonl`: 40 **draft** questions (26 factual, 2 calc, 3 multi-doc, 2 date, 4 unanswerable,
-3 injection). Answers are written from general VAT knowledge and marked `"verified": false`; `gold_docs`
-are `["TODO"]` until checked against the real corpus. Workflow:
+`eval/golden.jsonl` contains 40 questions checked against the 29 November 2026 BOFiP TVA snapshot
+(490 documents). The `hint` field records supporting paragraph numbers, metadata, or the reason
+a refusal is expected. Five questions have `gold_docs: []`.
+
+For the same evaluation snapshot, copy the shared `docs.parquet` to `data/docs.parquet`.
+Its SHA-256 is `df6371803cddc4a8b3a17b7a7137ca7ad06204e89673095f61206a2a61cf2df1`.
+After setting up the local models as in the quickstart, build the index and run the evaluator:
 
 ```bash
-uv run bofip suggest-gold            # candidate doc ids per question -> eval/golden_candidates.jsonl
-# open the candidates, confirm the answer is really there, fix the answer text, set gold_docs + "verified": true
-uv run bofip ingest --must-include eval/golden.jsonl   # if capped at 500 docs, gold docs are always kept
+uv run bofip chunk
+uv run bofip index
+uv run python eval/run_eval.py --questions eval/golden.jsonl --out eval/
 ```
 
 Scoring (`eval/run_eval.py`):
