@@ -1,12 +1,12 @@
 # Data card: BOFiP-Impôts, série TVA (490-document snapshot)
 
 ## Source
-- Dataset: "BOFiP Impôts - publications en vigueur", producer DGFiP, listed on data.gouv.fr, served by
-  data.economie.gouv.fr (`bofip-vigueur`).
+- Dataset: [BOFiP Impôts - publications en vigueur](https://www.data.gouv.fr/datasets/bofip-impots-publications-en-vigueur),
+  published by DGFiP and served by data.economie.gouv.fr (`bofip-vigueur`).
 - Content: administrative tax doctrine in force, one row per document, HTML body.
-- Shared snapshot: `data/docs.parquet` (490 documents, 3.2 MB). Every run and every score in this
-  project uses this exact file so the team evaluates on the same corpus. Download date: TODO (Kaled).
-- Licence: Licence Ouverte / Etalab (check on the dataset page).
+- Shared snapshot: `data/docs.parquet` (490 documents, 3.2 MB), downloaded on 29 November 2026.
+  Both benchmark runs and the retrieval comparison use this exact file.
+- Licence: Licence Ouverte / Open Licence 2.0 (Etalab).
 
 ## Selection
 - Kept documents whose legal id starts with `BOI-TVA-` (série TVA): one coherent tax, a narrow use case

@@ -6,6 +6,7 @@ __pycache__/
 data/raw/
 data/index/
 data/*.parquet
+!data/docs.parquet
 data/stats.json
 .DS_Store
 eval/logs/ollama.log
