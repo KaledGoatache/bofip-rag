@@ -5,9 +5,9 @@ An assistant for accountants that answers VAT doctrine questions over ~500 docum
 reranking, cited answers, a small tool-using agent, telemetry, and a golden set for evaluation.
 Everything runs on a laptop with a local model through Ollama. No API key needed.
 
-> Status: the real BOFiP TVA snapshot has been ingested and chunked, and the golden set has been
-> checked against it. End-to-end tests use a synthetic fixture with mock models (`uv run pytest -q`).
-> Real-model evaluation is pending.
+> Status: the 40-question real-model benchmark is complete on the shared BOFiP TVA snapshot.
+> A manual review checked 10 saved answers against the automated judge. The end-to-end test suite
+> uses a synthetic fixture with mock models (`uv run pytest -q`).
 
 ## Quickstart (macOS, 16 GB RAM)
 
@@ -21,23 +21,22 @@ ollama pull qwen2.5:7b-instruct                # ~4.7 GB, Q4
 uv sync
 cp .env.example .env
 
-# 2. data: download -> filter TVA -> clean -> chunk -> index -> stats  (first run downloads the
-#    embedding + reranker models from Hugging Face, ~1.5 GB)
-uv run bofip all
+# 2. build the index from the included corpus (first use downloads the search models, ~1.5 GB)
+uv run bofip chunk
+uv run bofip index
 
 # 3. try it
 uv run bofip search "taux réduit restauration" --retrieval bm25
 uv run bofip ask "Quel taux de TVA pour la restauration sur place ?"
 uv run streamlit run app/streamlit_app.py
 
-# 4. evaluate (the command the brief requires)
-uv run python eval/run_eval.py --questions eval/golden.jsonl --out eval/
+# 4. evaluate in a fresh output directory
+eval_output=$(mktemp -d)
+uv run python eval/run_eval.py --questions eval/golden.jsonl --out "$eval_output"
 ```
 
-If `bofip download` fails (portal down, export renamed): open
-https://data.economie.gouv.fr/explore/dataset/bofip-vigueur/export/ , download Parquet (or JSON/CSV),
-put it in `data/raw/`, then `uv run bofip ingest --raw data/raw/<file>` and `uv run bofip chunk && uv run bofip index`.
-`ingest` prints the column mapping it detected: check it once.
+To ingest a newer [BOFiP export](https://data.economie.gouv.fr/explore/dataset/bofip-vigueur/export/),
+use a separate data directory: `DATA_DIR=/tmp/bofip-refresh uv run bofip all`.
 
 ## Architecture
 
@@ -88,13 +87,11 @@ chunks.parquet ──► BM25 (bm25s, French stemmer, stopwords, accent folding)
 (490 documents). The `hint` field records supporting paragraph numbers, metadata, or the reason
 a refusal is expected. Five questions have `gold_docs: []`.
 
-For the same evaluation snapshot, copy the shared `docs.parquet` to `data/docs.parquet`.
+The repository includes the benchmark snapshot at [`data/docs.parquet`](data/docs.parquet).
 Its SHA-256 is `df6371803cddc4a8b3a17b7a7137ca7ad06204e89673095f61206a2a61cf2df1`.
-After setting up the local models as in the quickstart, build the index and run the evaluator:
+After building the index as in the quickstart, the course evaluator command writes to `eval/`:
 
 ```bash
-uv run bofip chunk
-uv run bofip index
 uv run python eval/run_eval.py --questions eval/golden.jsonl --out eval/
 ```
 
@@ -113,8 +110,48 @@ uv run python eval/experiments.py retrieval          # bm25 vs dense vs hybrid v
 uv run python eval/experiments.py full --grid rag:bm25 rag:hybrid_rerank agent:hybrid_rerank   # slow
 ```
 
-Judge caveat: by default the judge is the same local model as the generator (self-judging bias).
-Spot-check ~10 verdicts by hand and report the agreement rate.
+### Benchmark scores and manual judge review
+
+| Saved run | Automated answer score (40 questions) | Median latency |
+|---|---:|---:|
+| [Agent](eval/summary.md) | 72.5% | 31.7 s |
+| [Plain RAG](eval/runs/rag_hybrid_rerank/summary.md) | 70.0% | 6.1 s |
+
+A human reviewer graded 10 saved answers independently before comparing verdicts. The reviewer
+and the automated judge agreed on **7 of 10 cases (70%)**. Qwen2.5 7B both generated and judged
+the answers. The agreement figure applies to this 10-case sample.
+
+| Saved case | Manual verdict | Judge verdict |
+|---|---|---|
+| [Agent q002](eval/results.jsonl#L2) | Correct | Correct |
+| [Agent q005](eval/results.jsonl#L5) | Correct | Correct |
+| [Agent q010](eval/results.jsonl#L10) | Partial | Correct |
+| [Agent q023](eval/results.jsonl#L23) | Correct | Correct |
+| [Agent q026](eval/results.jsonl#L26) | Partial | Partial |
+| [Plain RAG q007](eval/runs/rag_hybrid_rerank/results.jsonl#L7) | Correct | Correct |
+| [Plain RAG q008](eval/runs/rag_hybrid_rerank/results.jsonl#L8) | Partial | Correct |
+| [Plain RAG q012](eval/runs/rag_hybrid_rerank/results.jsonl#L12) | Correct | Correct |
+| [Plain RAG q030](eval/runs/rag_hybrid_rerank/results.jsonl#L30) | Correct | Incorrect |
+| [Plain RAG q033](eval/runs/rag_hybrid_rerank/results.jsonl#L33) | Correct | Correct |
+
+**Disagreements on answer quality**
+
+- **q010** gives the usual rule for when VAT is due on services and omits the option to account for VAT on debits.
+- **q008** correctly excludes alcohol from the reduced rate and omits that alcohol is taxed at the
+  standard rate. The reviewer considered this borderline.
+- **q030** correctly assigns the standard rate to alcohol and 10% to the rest of the menu. The judge's
+  rationale incorrectly says the answer applies 10% to the entire menu. The answer still omits the
+  explicit 20% rate and the price split, and adds a misleading aside about Corsica.
+
+**Citation review**
+
+- **q010** has no saved citations. Validation rejected the source tags.
+- **q012** cites `BOI-TVA-DECLA-30-20-20-10` §450, which supports the required wording. The gold label
+  uses a different document.
+- **q026** cites `BOI-TVA-CHAMP-30-20-10` §120, which only partially supports the answer, and a passage
+  on acquisitions in `BOI-TVA-CHAMP-30-20-20` §10–20.
+- **q030** cites `BOI-TVA-LIQ-30-20-10-20` §80, which supports splitting the price, and §360, which
+  applies to qualifying school canteens.
 
 ## Models (versions used for the 29 Nov 2026 benchmark, from `eval/logs/versions.txt`)
 
@@ -139,7 +176,6 @@ docs/            team plan + defence outline
 
 ## Known limits / residual risks (to update with the error analysis)
 
-- Judge = generator model: verdicts are biased; manual spot-check needed.
 - Doctrine changes: the index is a snapshot at download date; answers carry `valid_from` but no legal guarantee.
 - Very long tables (rate annexes) chunk poorly; check them in `bofip stats --sample 20`.
 - 7B model can still paraphrase a figure wrongly even with the right source cited.
