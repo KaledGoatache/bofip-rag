@@ -9,6 +9,17 @@ Everything runs on a laptop with a local model through Ollama. No API key needed
 > A manual review checked 10 saved answers against the automated judge. The end-to-end test suite
 > uses a synthetic fixture with mock models (`uv run pytest -q`).
 
+## AI assistance and team responsibility
+
+We chose the BOFiP TVA corpus and defined the task, design choices, and evaluation criteria. We used
+Claude Code and Codex to draft and revise parts of the implementation, debug the pipeline, and help
+prepare the evaluation tools and documentation. We directed that work and decided what to keep or change.
+
+We applied the course material by comparing retrieval methods, measuring answer quality, token use,
+and latency, and checking answers and citations against BOFiP. Our independent review of ten saved
+answers identified omissions, citation problems, and disagreements with the automated judge. We take
+responsibility for the project decisions, submitted code, and conclusions.
+
 ## Quickstart (macOS, 16 GB RAM)
 
 ```bash
@@ -116,6 +127,10 @@ uv run python eval/experiments.py full --grid rag:bm25 rag:hybrid_rerank agent:h
 |---|---:|---:|
 | [Agent](eval/summary.md) | 72.5% | 31.7 s |
 | [Plain RAG](eval/runs/rag_hybrid_rerank/summary.md) | 70.0% | 6.1 s |
+
+The calculator safeguard was developed using `q027` and checked on `q027` and `q028`. On the other
+38 saved questions, both modes earned **27/38 points (71.1%)**. Both runs used local inference. The
+API-equivalent cost field uses the default zero token prices.
 
 A human reviewer graded 10 saved answers independently before comparing verdicts. The reviewer
 and the automated judge agreed on **7 of 10 cases (70%)**. Qwen2.5 7B both generated and judged
